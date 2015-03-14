@@ -12,3 +12,4 @@ The package `patterns.cvi` contains a small project to investigate the _Composit
 
 The _Composite_ is relatively straight-forward. It's a simple structure that borrows the essence from another project representing financial account codes so that it's realistic. It has the usual classes: the _Component_ (`AbstractElement`), the _Composite_ (`CodeAggregator`) and the _Leaf_ (`LineItem`).
 
+I chose to implement the child management functions on the Composite. This seems a simple way to keep from adding children to a leaf. The Component (rather than the Composite) hosts the children and has operations such as `isLeaf()`, `isRoot()` and `getParent()`.
