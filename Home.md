@@ -21,3 +21,9 @@ The `accept()` method is specified on `AbstractElement` (the _Element_) and defi
 The _Composite_ specifies the order the codes are generated in. The _Visitor_ is unaware of the order and cannot influence it. It simply processes a _Composite_ or a _Leaf_ as they are handed to it.
 
 ### Iterator
+
+The _Iterator_ implements the Java [Iterator](http://docs.oracle.com/javase/8/docs/api/java/util/Iterator.html) interface and evolved over time. Initially it replicated the ordering of the _Visitor_ (Depth First, Pre-Order) using a simple recursive algorithm internally. It was then extended to implement a second ordering (Depth First, Post-Order), again internally. The selection of the ordering was passed into the _Iterator_ at the time of construction.
+
+### Strategy
+
+The _Iterator_ was further modified to use a _Strategy_ to determine the ordering. A new interface (`IElementOrderer`) was created and passed into the _Iterator_'s constructor. The ordering algorithms were externalised into classes (`PreOrderElements` and `PostOrderElements`)
