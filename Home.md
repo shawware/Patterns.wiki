@@ -38,11 +38,11 @@ The trade off here is flexibility vs the additional work of defining and selecti
 
 ### Complexity
 
-Both the _Visitor_ and _Iterator_ were simple to implement. The _Visitor_ was more complex internally than the _Iterator_. On the other hand, the use of the _Visitor_ is simpler than the _Iterator_. Overall the complexity balances out.
+Both the _Visitor_ and _Iterator_ were simple to implement. The _Visitor_ was more complex internally than the _Iterator_. On the other hand, the use of the _Visitor_ is simpler than the _Iterator_. Overall the complexity balances out. The trade off is where it is and who bears the cost.
 
 ### Memory Consumption
 
-The _Composite_ holds its _Components_ in an internal structure. A _Visitor_ is handed access to each _Component_ (in order), processes it and moves on. Our implementation of the _Iterator_ entails the construction of an ordered list of the _Components_ that is held within the _Iterator_. This is wasteful of memory. A more efficient approach was not readily apparent.
+The _Composite_ holds its _Components_ in an internal structure. A _Visitor_ is handed access to each _Component_ (in order), processes it and moves on. Our implementation of the _Iterator_ entails the construction of an ordered list of the _Components_ that is held within the _Iterator_. This is wasteful of memory. A more efficient approach was not readily apparent. The trade off is flexibility vs more memory use.
 
 ### Amount of Code
 
