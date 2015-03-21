@@ -18,8 +18,6 @@ I chose to implement the child management functions on the _Composite_. This is 
 
 The `accept()` method is specified on `AbstractElement` (the _Element_) and defined on `CodeAggregator` and `LineItem` (the two _Concrete Elements_). It has one argument, the `IVisitor` interface, which itself defines two visit methods (one for each concrete element). Overloading is not used on the method name as recommended. A _Concrete Visitor_ (`ConvertToString`) is defined as part of the unit test.
 
-The _Composite_ specifies the order the codes are generated in. The _Visitor_ is unaware of the order and cannot influence it. It simply processes a _Composite_ or a _Leaf_ as they are handed to it.
-
 ### Iterator
 
 The _Iterator_ implements the Java [Iterator](http://docs.oracle.com/javase/8/docs/api/java/util/Iterator.html) interface and evolved over time. Initially it replicated the ordering of the _Visitor_ (Depth First, Pre-Order) using a simple recursive algorithm internally. It was then extended to implement a second ordering (Depth First, Post-Order), again internally. The ordering was selected at the time of construction of the _Iterator_ via a parameter.
@@ -27,3 +25,26 @@ The _Iterator_ implements the Java [Iterator](http://docs.oracle.com/javase/8/do
 ### Strategy
 
 The _Iterator_ was further modified to use a _Strategy_ to determine the ordering. A new interface (`IElementOrderer`) was created and passed into the _Iterator_'s constructor. The ordering algorithms were externalised into classes (`PreOrderElements` and `PostOrderElements`)
+
+## Comparison
+
+### Algorithm Selection
+
+In our example, the _Composite_ specifies the order the codes are generated in. The _Visitor_ is unaware of the order and cannot influence it. It simply processes a _Composite_ or a _Leaf_ as they are handed to it. As such, the client programmer must use whatever order the _Composite_ provides.
+
+With the final version of our _Iterator_ the client programmer determines the order through the provided _Strategy_. They may elect to use one of the provided implementations or define their own. (Ironically, they use an _Iterator_ over the _Components_ to create the ordering to iterate over.)
+
+The trade off here is flexibility vs the additional work of defining and selecting the orderer.
+
+### Complexity
+
+Both the _Visitor_ and _Iterator_ were simple to implement. The _Visitor_ was more complex internally than the _Iterator_. On the other hand, the use of the _Visitor_ is simpler than the _Iterator_. Overall the complexity balances out.
+
+### Memory Consumption
+
+The _Composite_ holds its _Components_ in an internal structure. A _Visitor_ is handed access to each _Component_ (in order), processes it and moves on. Our implementation of the _Iterator_ entails the construction of an ordered list of the _Components_ that is held within the _Iterator_. This is wasteful of memory. A more efficient approach was not readily apparent.
+
+### Amount of Code
+
+There was minimal difference between the _Visitor_ and _Iterator_ in the number of lines of code. The introduction of the _Strategy_ involved additional code (as predicted in the literature).
+
