@@ -8,5 +8,5 @@ This project is a discussion about _Design Patterns_ based around examples imple
 
 The _Design Patterns_ are investigated in a set of mini-projects each with a different focus. They are:
 
-* [_Visitor_ vs. _Iterator_](wiki/Visitor vs. Iterator) (within a _Composite_) - <code>patterns.cvi</code>
-* Creational Patterns - <code>patterns.build</code>
+* [_Visitor_ vs. _Iterator_](wiki/Visitor vs. Iterator) (within a _Composite_) - `patterns.cvi`
+* [Creational Patterns](wiki/Creational Patterns) - `patterns.build`
