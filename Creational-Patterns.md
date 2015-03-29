@@ -35,6 +35,13 @@ There are several enumerations, interfaces and classes that are used in each of 
 
 Note: the factory create methods do not permit the injection of an entity's faction. So although the entities implement `IFaction` they do so only as an aid to testing. The system could manage without this interface.
 
+### Common Creation Methods
+
+Each instance of each pattern uses the same method definitions (replicated within each pattern). They are:
+
+* `IMod createMod(int level, ModType type)`
+* `IWeapon createWeapon(final int level, final WeaponType type)`
+
 ### Packages
 
 Classes that are common to all patterns are defined in the `patterns.build` package. These are typically interfaces and abstract classes (although there are a couple of concrete classes related to the Inventory). Classes that belong to the concrete implementations of the different types of factories are defined in a package corresponding to their faction, ie. `patterns.build.enlightened` and `patterns.build.resistance.` These are all concrete classes.
@@ -89,3 +96,15 @@ In this instance, a single separate _Factory Method_ is defined for building an 
 ### Singleton
 
 The [_Singleton_](http://en.wikipedia.org/wiki/Singleton_pattern) is one of the simplest patterns. The concrete implementations of the _Abstract Factory_ and the Inventory _Factory Method_ patterns are also _Singletons_ as this is common (as one factory is typically required per program execution).
+
+## Comparison
+
+### Pattern Selection
+
+### Adding A New Entity
+
+Adding a new type of entity would be very simple for each pattern. The template for all of the code is already present and it would be a simple matter of cut-and-paste and edit.
+
+The impact of a new entity would be different. In _Factory Method_ by entity the existing classes would be basically unchanged apart from `Instruction`. Therefore the separate concrete implementations could be updated independently. In _Abstract Factory_ and _Factory Method_ with _Template Method_, the existing framework of classes would all have to be modified. Both concrete implementations would need to be updated simultaneously.
+
+The _Factory Method_ by entity would require the most new code as there would be double the number of classes per entity. The _Abstract Factory_ and _Factory Method_ with _Template Method_ would require roughly the same amount of code.
