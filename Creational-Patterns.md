@@ -99,8 +99,6 @@ The [_Singleton_](http://en.wikipedia.org/wiki/Singleton_pattern) is one of the 
 
 ## Comparison
 
-### Pattern Selection
-
 ### Adding A New Entity
 
 Adding a new type of entity would be very simple for each pattern. The template for all of the code is already present and it would be a simple matter of cut-and-paste and edit.
@@ -108,3 +106,15 @@ Adding a new type of entity would be very simple for each pattern. The template 
 The impact of a new entity would be different. In _Factory Method_ by entity the existing classes would be basically unchanged apart from `Instruction`. Therefore the separate concrete implementations could be updated independently. In _Abstract Factory_ and _Factory Method_ with _Template Method_, the existing framework of classes would all have to be modified. Both concrete implementations would need to be updated simultaneously.
 
 The _Factory Method_ by entity would require the most new code as there would be double the number of classes per entity. The _Abstract Factory_ and _Factory Method_ with _Template Method_ would require roughly the same amount of code.
+
+### Pattern Selection
+
+I found it quite difficult to understand the _Factory Method_ pattern. I could not see the point or even the distinction from _Abstract Factory_. Despite the descriptions in the GoF, it seems to me that both patterns defer instantiation to subclasses. In each case, the factory is used via its interface to shield the client programmer from concrete classes.
+
+_Abstract Factory_ and _Factory Method_ by entity are essentially _dumb_ factories. They simply create and return an object with no other added value (eg. business logic). In both cases, the client programmer writes the code to do something useful with the created objects. _Abstract Factory_ seems more useful in this instance given the simplicity of a single factory class.
+
+_Abstract Factory_ by _Template Method_ is a _smart_ factory. It does not just create objects and adds value (in our case by the rules/code for building an Inventory). It would appear to lend itself more to the development of a framework.
+
+Choosing a factory pattern may prove difficult during design when the overall system is not yet well understood. Indeed, the GoF speak of creational patterns evolving from one to the other as a system develops.
+
+For mine, if you need a way to separate out instantiation go for _Abstract Factory_. If, on the other hand, you are building a framework with embedded logic, then _Factory Method_ (with a _Template Method_) is probably the way to go. Certainly, I would try and avoid the class explosion of _Factory Method_ (with a factory per entity) if the number of entities is likely to grow.
