@@ -21,18 +21,23 @@ There are several enumerations, interfaces and classes that are used in each of 
   * `IEntity` - an entity with a level
   * `IMod` - the Mod entity - has a `ModType`
   * `IWeapon` - the Weapon entity - has a `WeaponType`
-* Classes
-  * `Element` - abstract definition of `IElement`
-  * `Entity` - abstract definition of `IEntity`
-  * `Mod` - definition of a Mod
-  * `Weapon` - definition of a Weapon
+* Abstract Classes
+  * `Element` - abstract definition of `IElement` - implements `IElement`
+  * `Entity` - abstract definition of `IEntity` - implements `IEntity`
+  * `Mod` - abstract definition of a Mod - implements `IMod`
+  * `Weapon` - abstract definition of a Weapon - implements `IWeapon`
+* Concrete Classes
   * `Inventory` - defines a class for holding a player's inventory, ie. set of entities
+  * `EMod` - concrete definition of an Enlightened Mod
+  * `EWeapon` - concrete definition of an Enlightened Weapon
+  * `RMod` - concrete definition of a Resistance Mod
+  * `RWeapon` - concrete definition of a Resistance Weapon
 
 Note: the factory create methods do not permit the injection of an entity's faction. So although the entities implement `IFaction` they do so only as an aid to testing. The system could manage without this interface.
 
 ### Packages
 
-Classes that are common to all patterns are defined in the `patterns.build` package. Classes that belong to the concrete implementations of the different types of factories are defined in a package corresponding to their faction, ie. `patterns.build.enlightened` and `patterns.build.resistance.`
+Classes that are common to all patterns are defined in the `patterns.build` package. These are typically interfaces and abstract classes (although there are a couple of concrete classes related to the Inventory). Classes that belong to the concrete implementations of the different types of factories are defined in a package corresponding to their faction, ie. `patterns.build.enlightened` and `patterns.build.resistance.` These are all concrete classes.
 
 ## Patterns
 
@@ -42,13 +47,45 @@ The _Abstract Factory_ pattern provides an interface for creating families of re
 
 The interfaces and classes that implement this pattern are:
 
-* IEntityFactory - defines the _Abstract Factory_ interface
-* EnlightenedEntityFactory - the concrete implementation of the _Abstract Factory_ for the Enlightened
-* ResistanceEntityFactory - the concrete implementation of the _Abstract Factory_ for the Resistance
+* `IEntityFactory` - defines the _Abstract Factory_ interface
+* `EnlightenedEntityFactory` - the concrete implementation of the _Abstract Factory_ for the Enlightened
+* `ResistanceEntityFactory` - the concrete implementation of the _Abstract Factory_ for the Resistance
 
 The two concrete factories are tested in an identical fashion. An Inventory of the same faction is created and entities added to it and verified. The entities are created using the _Abstract Factory_ interface so that the concrete implementation is hidden (as per the pattern).
 
 ### Factory Method
+
+A _Factory Method_ defines an interface for creating an object and lets subclasses decide which class to instantiate (GoF). There are two instances of this pattern in this project.
+
+#### By Entity
+
+In this instance, a separate _Factory Method_ is defined for each entity. This entails an interface, an abstract class and a concrete class per faction for each entity.
+
+* Interfaces
+  * `IModFactory` - defines the Mod _Factory Method_
+  * `IWeaponFactory` - defines the Weapon _Factory Method_
+* Abstract Classes
+  * `AbstractModFactory` - abstract the common parts of the concrete implementations of `IModFactory`
+  * `AbstractWeaponFactory` - abstract the common parts of the concrete implementations of `IWeaponFactory`
+* Concrete Classes
+  * `EnlightenedModFactory` - concrete implementation of `IModFactory` for the Enlightened
+  * `EnlightenedWeaponFactory` - concrete implementation of `IWeaponFactory` for the Enlightened
+  * `ResistanceModFactory` - concrete implementation of `IModFactory` for the Resistance
+  * `ResistanceWeaponFactory` - concrete implementation of `IWeaponFactory` for the Resistance
+
+#### By Inventory
+
+In this instance, a single separate _Factory Method_ is defined for building an Inventory from a list of Instructions. This entails only one interface, abstract class and concrete class per faction. The Inventory is built using a [_Template Method_](http://en.wikipedia.org/wiki/Template_method_pattern).
+
+* Interfaces
+  * `IInventoryFactory` - defines the Inventory _Factory Method_
+* Abstract Classes
+  * `AbstractInventoryFactory` - abstract the common parts of the concrete implementations of `IInventoryFactory`
+* Concrete Classes
+  * `Instruction` - specifies an entity to add to the Inventory
+  * `EnlightenedInventoryFactory` - concrete implementation of `IInventoryFactory` for the Enlightened
+  * `ResistanceInventoryFactory` - concrete implementation of `IInventoryFactory` for the Resistance
+
 ### Singleton
 
 The [_Singleton_](http://en.wikipedia.org/wiki/Singleton_pattern) is one of the simplest patterns. The concrete implementations of the _Abstract Factory_ and the Inventory _Factory Method_ patterns are also _Singletons_ as this is common (as one factory is typically required per program execution).
