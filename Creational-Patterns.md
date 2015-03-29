@@ -1,10 +1,10 @@
 # Build
 
-The package `patterns.build` contains a small project to investigate the [Creational Patterns](http://en.wikipedia.org/wiki/Creational_pattern), primarily [_Abstract Factory_](http://en.wikipedia.org/wiki/Abstract_factory_pattern) and [_Factory Method_](http://en.wikipedia.org/wiki/Factory_method_pattern). The primary classes are exercised by unit tests.
+The package `patterns.build` contains a small project to investigate [Creational Patterns](http://en.wikipedia.org/wiki/Creational_pattern), primarily [_Abstract Factory_](http://en.wikipedia.org/wiki/Abstract_factory_pattern) and [_Factory Method_](http://en.wikipedia.org/wiki/Factory_method_pattern). The primary classes are exercised by unit tests.
 
 ## Foundation
 
-In order to exercise example factory classes some entities were required. I developed a conceit based around [Ingress](https://www.ingress.com) - a game that has caught my fancy. The code I developed does not properly follow Ingress game rules. However the factions, entities, levels and types will be familiar. I focused on a player's inventory and a couple of the items that can held in the inventory, namely mods and weapons.
+In order to exercise example factories some entities were required. I developed a conceit based around [Ingress](https://www.ingress.com) - a game that has caught my fancy. The code I developed does not properly follow Ingress game rules. However the factions, entities, levels and types will be familiar. I focused on a player's inventory and a couple of the items that can held in the inventory, namely mods and weapons.
 
 Broadly speaking, the _Abstract Factory_ and _Factory Method_ patterns both make use of concrete implementations of abstract base classes and client code that depends only on the base classes. The concrete classes differ in some key way that is independent of the base classes. In my example, this difference is an entity's faction. As such, every entity belongs to one of the game's two factions: the Enlightened or the Resistance. However the factories deal only with interfaces that are independent of faction.
 
@@ -17,13 +17,13 @@ There are several enumerations, interfaces and classes that are used in each of 
   * `ModType` - the various types of Mods
   * `WeaponType` - the various types of Weapons
 * Interfaces
-  * `IElement` - the most basic functionality - has a `Faction`
+  * `IElement` - the most basic functionality - has a `Faction` (see note below)
   * `IEntity` - an entity with a level
   * `IMod` - the Mod entity - has a `ModType`
   * `IWeapon` - the Weapon entity - has a `WeaponType`
 * Abstract Classes
-  * `Element` - abstract definition of `IElement` - implements `IElement`
-  * `Entity` - abstract definition of `IEntity` - implements `IEntity`
+  * `Element` - abstract implementation of `IElement`
+  * `Entity` - abstract implementation of `IEntity`
   * `Mod` - abstract definition of a Mod - implements `IMod`
   * `Weapon` - abstract definition of a Weapon - implements `IWeapon`
 * Concrete Classes
@@ -42,6 +42,8 @@ Each instance of each pattern uses the same method definitions (replicated withi
 * `IMod createMod(int level, ModType type)`
 * `IWeapon createWeapon(final int level, final WeaponType type)`
 
+Ordinarily you would not find this duplication within a project as only one pattern would be in use.
+
 ### Packages
 
 Classes that are common to all patterns are defined in the `patterns.build` package. These are typically interfaces and abstract classes (although there are a couple of concrete classes related to the Inventory). Classes that belong to the concrete implementations of the different types of factories are defined in a package corresponding to their faction, ie. `patterns.build.enlightened` and `patterns.build.resistance.` These are all concrete classes.
@@ -50,7 +52,7 @@ Classes that are common to all patterns are defined in the `patterns.build` pack
 
 ### Abstract Factory
 
-The _Abstract Factory_ pattern provides an interface for creating families of related objects without specifying their concrete classes (GoF). This seems the most natural way to implement an Inventory of entities. The entities are related in that they all belong to the game. The key difference (by design) is which faction they belong to. An Inventory operates in the same way regardless of the faction of the entities it holds (even if an entity of the same level and type might operate quite differently depending on its faction). We also wish to ensure that a particular instance of an Inventory only contains entities from the one faction.
+The _Abstract Factory_ pattern provides an interface for creating families of related objects without specifying their concrete classes (GoF). This seems the most natural way to implement an Inventory of entities. The entities are related in that they all belong to the game. The key difference (by design) is which faction they belong to. An Inventory operates in the same way regardless of the faction of the entities it holds (even if an entity of the same level and type might operate quite differently depending on its faction). We also wish to ensure that a particular instance of an Inventory only contains entities from a single faction.
 
 The interfaces and classes that implement this pattern are:
 
@@ -80,6 +82,8 @@ In this instance, a separate _Factory Method_ is defined for each entity. This e
   * `ResistanceModFactory` - concrete implementation of `IModFactory` for the Resistance
   * `ResistanceWeaponFactory` - concrete implementation of `IWeaponFactory` for the Resistance
 
+The two pairs of concrete factories are tested in an identical fashion. As with the _Abstract Factory_, an Inventory of the same faction is created and entities added to it and verified. The entities are created using the _Factory Method_ interfaces so that the concrete implementation is hidden (as per the pattern).
+
 #### By Inventory
 
 In this instance, a single separate _Factory Method_ is defined for building an Inventory from a list of Instructions. This entails only one interface, abstract class and concrete class per faction. The Inventory is built using a [_Template Method_](http://en.wikipedia.org/wiki/Template_method_pattern).
@@ -93,9 +97,11 @@ In this instance, a single separate _Factory Method_ is defined for building an 
   * `EnlightenedInventoryFactory` - concrete implementation of `IInventoryFactory` for the Enlightened
   * `ResistanceInventoryFactory` - concrete implementation of `IInventoryFactory` for the Resistance
 
+The two concrete factories are tested in an identical fashion. An Inventory of each faction is built from the same set of Instructions and verified. The entities are created using _Template Method_ on the  _Factory Method_ interface so that the concrete implementation is hidden (as per the pattern).
+
 ### Singleton
 
-The [_Singleton_](http://en.wikipedia.org/wiki/Singleton_pattern) is one of the simplest patterns. The concrete implementations of the _Abstract Factory_ and the Inventory _Factory Method_ patterns are also _Singletons_ as this is common (as one factory is typically required per program execution).
+The [_Singleton_](http://en.wikipedia.org/wiki/Singleton_pattern) is one of the simplest patterns. The concrete implementations of the _Abstract Factory_ and the Inventory _Factory Method_ patterns are implemented as _Singletons_ as this is common (as one factory is typically required per program execution).
 
 ## Comparison
 
@@ -103,9 +109,9 @@ The [_Singleton_](http://en.wikipedia.org/wiki/Singleton_pattern) is one of the 
 
 Adding a new type of entity would be very simple for each pattern. The template for all of the code is already present and it would be a simple matter of cut-and-paste and edit.
 
-The impact of a new entity would be different. In _Factory Method_ by entity the existing classes would be basically unchanged apart from `Instruction`. Therefore the separate concrete implementations could be updated independently. In _Abstract Factory_ and _Factory Method_ with _Template Method_, the existing framework of classes would all have to be modified. Both concrete implementations would need to be updated simultaneously.
+The impact of a new entity would be different. In _Factory Method_ by entity the existing classes would be basically unchanged. Therefore the separate concrete implementations could be updated independently. In _Abstract Factory_ and _Factory Method_ with _Template Method_, the existing framework of classes would all have to be modified. Both concrete implementations would need to be updated simultaneously.
 
-The _Factory Method_ by entity would require the most new code as there would be double the number of classes per entity. The _Abstract Factory_ and _Factory Method_ with _Template Method_ would require roughly the same amount of code.
+_Factory Method_ by entity would require the most new code as there would be double the number of classes per entity. _Abstract Factory_ and _Factory Method_ with _Template Method_ would require roughly the same amount of code.
 
 ### Pattern Selection
 
