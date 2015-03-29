@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project is a discussion about _Design Patterns_ based around examples implemented in [Java](https://java.com). It aims to examine the characteristics of key patterns and the trade-offs involved in their use.
+This project is a discussion about _Design Patterns_ (particular as defined by the _Gang of Four_ [GoF]) based around examples implemented in [Java](https://java.com). It aims to examine the characteristics of key patterns and the trade-offs involved in their use.
 
 ## Mini-Projects
 
