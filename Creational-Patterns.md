@@ -4,7 +4,7 @@ The package `patterns.build` contains a small project to investigate [Creational
 
 ## Foundation
 
-In order to exercise example factories some entities were required. I developed a conceit based around [Ingress](https://www.ingress.com) - a game that has caught my fancy. The code I developed does not properly follow Ingress game rules. However the factions, entities, levels and types will be familiar. I focused on a player's inventory and a couple of the items that can held in the inventory, namely mods and weapons.
+In order to exercise example factories some entities were required. I developed a conceit based around [Ingress](https://www.ingress.com) - a game that has caught my fancy. The code I developed does not properly follow Ingress game rules. However the factions, entities, levels and types will be familiar. I focused on a player's inventory and a few of the items that can held in the inventory. Initially this was mods and weapons. I added resonator later to investigate the cost of adding a new entity.
 
 Broadly speaking, the _Abstract Factory_ and _Factory Method_ patterns both make use of concrete implementations of abstract base classes and client code that depends only on the base classes. The concrete classes differ in some key way that is independent of the base classes. In my example, this difference is an entity's faction. As such, every entity belongs to one of the game's two factions: the Enlightened or the Resistance. However the factories deal only with interfaces that are independent of faction.
 
@@ -20,17 +20,21 @@ There are several enumerations, interfaces and classes that are used in each of 
   * `IElement` - the most basic functionality - has a `Faction` (see note below)
   * `IEntity` - an entity with a level
   * `IMod` - the Mod entity - has a `ModType`
+  * `IResonator` - the Resonator entity
   * `IWeapon` - the Weapon entity - has a `WeaponType`
 * Abstract Classes
   * `Element` - abstract implementation of `IElement`
   * `Entity` - abstract implementation of `IEntity`
   * `Mod` - abstract definition of a Mod - implements `IMod`
+  * `Resonator` - abstract definition of a Resonator - implements `IResonator`
   * `Weapon` - abstract definition of a Weapon - implements `IWeapon`
 * Concrete Classes
   * `Inventory` - defines a class for holding a player's inventory, ie. set of entities
   * `EMod` - concrete definition of an Enlightened Mod
+  * `EResonator` - concrete definition of an Enlightened Resonator
   * `EWeapon` - concrete definition of an Enlightened Weapon
   * `RMod` - concrete definition of a Resistance Mod
+  * `RResonator` - concrete definition of an Resistance Resonator
   * `RWeapon` - concrete definition of a Resistance Weapon
 
 Note: the factory create methods do not permit the injection of an entity's faction. So although the entities implement `IFaction` they do so only as an aid to testing. The system could manage without this interface.
@@ -40,6 +44,7 @@ Note: the factory create methods do not permit the injection of an entity's fact
 Each instance of each pattern uses the same method definitions (replicated within each pattern). They are:
 
 * `IMod createMod(int level, ModType type)`
+* `IResonator createResonator(final int level)`
 * `IWeapon createWeapon(final int level, final WeaponType type)`
 
 Ordinarily you would not find this duplication within a project as only one pattern would be in use.
@@ -72,17 +77,21 @@ In this instance, a separate _Factory Method_ is defined for each entity. This e
 
 * Interfaces
   * `IModFactory` - defines the Mod _Factory Method_
+  * `IResonatorFactory` - defines the Resonator _Factory Method_
   * `IWeaponFactory` - defines the Weapon _Factory Method_
 * Abstract Classes
   * `AbstractModFactory` - abstract the common parts of the concrete implementations of `IModFactory`
+  * `AbstractResonatorFactory` - abstract the common parts of the concrete implementations of `IResonatorFactory`
   * `AbstractWeaponFactory` - abstract the common parts of the concrete implementations of `IWeaponFactory`
 * Concrete Classes
   * `EnlightenedModFactory` - concrete implementation of `IModFactory` for the Enlightened
+  * `EnlightenedResonatorFactory` - concrete implementation of `IResonatorFactory` for the Enlightened
   * `EnlightenedWeaponFactory` - concrete implementation of `IWeaponFactory` for the Enlightened
   * `ResistanceModFactory` - concrete implementation of `IModFactory` for the Resistance
+  * `ResistanceResonatorFactory` - concrete implementation of `IResonatorFactory` for the Resistance
   * `ResistanceWeaponFactory` - concrete implementation of `IWeaponFactory` for the Resistance
 
-The two pairs of concrete factories are tested in an identical fashion. As with the _Abstract Factory_, an Inventory of the same faction is created and entities added to it and verified. The entities are created using the _Factory Method_ interfaces so that the concrete implementation is hidden (as per the pattern).
+The two triplets of concrete factories are tested in an identical fashion. As with the _Abstract Factory_, an Inventory of the same faction is created and entities added to it and verified. The entities are created using the _Factory Method_ interfaces so that the concrete implementation is hidden (as per the pattern).
 
 #### By Inventory
 
@@ -107,11 +116,11 @@ The [_Singleton_](http://en.wikipedia.org/wiki/Singleton_pattern) is one of the 
 
 ### Adding A New Entity
 
-Adding a new type of entity would be very simple for each pattern. The template for all of the code is already present and it would be a simple matter of cut-and-paste and edit.
+Adding a new type of entity was straight-forward for each pattern. The template for all of the code was already present and it was a simple matter of cut-and-paste and edit.
 
-The impact of a new entity would be different. In _Factory Method_ by entity the existing classes would be basically unchanged. Therefore the separate concrete implementations could be updated independently. In _Abstract Factory_ and _Factory Method_ with _Template Method_, the existing framework of classes would all have to be modified. Both concrete implementations would need to be updated simultaneously.
+The impact of a new entity was different however. In _Factory Method_ by entity the existing classes were basically unchanged. Therefore the separate concrete implementations could be updated independently. In _Abstract Factory_ and _Factory Method_ with _Template Method_, the existing framework of classes all had to be modified. Both concrete implementations needed to be updated simultaneously.
 
-_Factory Method_ by entity would require the most new code as there would be double the number of classes per entity. _Abstract Factory_ and _Factory Method_ with _Template Method_ would require roughly the same amount of code.
+_Factory Method_ by entity would required the most new code as there would be double the number of classes per entity. _Abstract Factory_ and _Factory Method_ with _Template Method_ would require roughly the same amount of code.
 
 ### Pattern Selection
 
