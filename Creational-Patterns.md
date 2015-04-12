@@ -116,11 +116,13 @@ The [_Singleton_](http://en.wikipedia.org/wiki/Singleton_pattern) is one of the 
 
 ### Adding A New Entity
 
-Adding a new type of entity was straight-forward for each pattern. The template for all of the code was already present and it was a simple matter of cut-and-paste and edit.
+Adding a new type of entity (Resonator) was straight-forward for each pattern. The template for all of the code was already present and it was a simple matter of cut-and-paste and edit.
 
 The impact of a new entity was different however. In _Factory Method_ by entity the existing classes were basically unchanged. Therefore the separate concrete implementations could be updated independently. In _Abstract Factory_ and _Factory Method_ with _Template Method_, the existing framework of classes all had to be modified. Both concrete implementations needed to be updated simultaneously.
 
-_Factory Method_ by entity would required the most new code as there would be double the number of classes per entity. _Abstract Factory_ and _Factory Method_ with _Template Method_ would require roughly the same amount of code.
+The addition of a new entity type resulted in eight (8) new classes and changes to ten (10). Four (4) of the new classes and four (4) of the modified classes were common to all three factory patterns in use.
+
+_Factory Method_ by entity required the other four (4) new classes, while _Abstract Factory_ and _Factory Method_ with _Template Method_ required modifications to three (3) classes each. The modifications were similar in each instance and involved less code than the new classes.
 
 ### Pattern Selection
 
